@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vizinho Alien">
+  <title>Meu Vizinho Alien 2D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Tela Principal do Jogo -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- HUD Superior Estilo The Sims -->
+  <div id="hud-top">
+    <div class="stat-pill">
+      <span>🛸 Zorg</span>
+      <div class="bar-bg"><div id="bar-friend" class="bar-fill pink" style="width: 50%;"></div></div>
+    </div>
+    <div class="stat-pill">
+      <span>🍔 Fome</span>
+      <div class="bar-bg"><div id="bar-hunger" class="bar-fill green" style="width: 80%;"></div></div>
+    </div>
+    <div class="stat-pill">
+      <span>⚡ Energia</span>
+      <div class="bar-bg"><div id="bar-energy" class="bar-fill blue" style="width: 90%;"></div></div>
+    </div>
+    <div class="stat-pill">
+      <span>🎮 Diversão</span>
+      <div class="bar-bg"><div id="bar-fun" class="bar-fill yellow" style="width: 75%;"></div></div>
+    </div>
+    <div class="money-badge">⭐ <span id="stars-count">100</span></div>
+  </div>
+
+  <!-- Caixa de Diálogo com o Alienígena -->
+  <div id="dialog-box" class="hidden">
+    <div class="dialog-header">
+      <strong id="alien-name">👽 Zorg (Vizinho)</strong>
+      <button id="btn-close-dialog" onclick="closeDialog()">✖</button>
+    </div>
+    <p id="dialog-text">Saudações, terráqueo! Vamos explorar o bairro hoje?</p>
+    <div class="quick-replies">
+      <button onclick="interactAlien('chat')">💬 Conversar</button>
+      <button onclick="interactAlien('feed')">🍕 Dar Pizza Espacial (-10⭐)</button>
+      <button onclick="interactAlien('play')">🕹️ Brincar</button>
+      <button onclick="interactAlien('follow')">🛸 Seguir-me</button>
+    </div>
+    <div class="custom-chat">
+      <input type="text" id="chat-input" placeholder="Pergunte algo ao Zorg...">
+      <button onclick="sendCustomChat()">Enviar</button>
+    </div>
+  </div>
+
+  <!-- Controles Touch Mobile (Joystick + Botões) -->
+  <div id="controls-layer">
+    <div id="joystick-zone">
+      <div id="joystick-base">
+        <div id="joystick-stick"></div>
+      </div>
+    </div>
+
+    <div id="action-buttons">
+      <button id="btn-talk" class="action-btn purple" ontouchstart="openDialog()" onclick="openDialog()">💬<br><span>Falar</span></button>
+      <button id="btn-vehicle" class="action-btn orange" ontouchstart="toggleVehicle()" onclick="toggleVehicle()">🛸<br><span>Nave</span></button>
+      <button id="btn-mission" class="action-btn green" ontouchstart="doQuickJob()" onclick="doQuickJob()">⭐<br><span>Missão</span></button>
+    </div>
+  </div>
+
+  <script src="alienAI.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
