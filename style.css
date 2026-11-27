@@ -1,0 +1,248 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+body, html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #1a1a2e;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* HUD Superior */
+#hud-top {
+  position: fixed;
+  top: env(safe-area-inset-top, 10px);
+  left: 10px;
+  right: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(20, 25, 45, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 8px 10px;
+  border-radius: 16px;
+  border: 2px solid #4cc9f0;
+  z-index: 10;
+}
+
+.stat-pill {
+  display: flex;
+  flex-direction: column;
+  font-size: 11px;
+  font-weight: bold;
+  color: #fff;
+  min-width: 58px;
+}
+
+.bar-bg {
+  width: 100%;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  margin-top: 3px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.pink { background: #f72585; }
+.green { background: #4ade80; }
+.blue { background: #38bdf8; }
+.yellow { background: #facc15; }
+
+.money-badge {
+  background: #fbbf24;
+  color: #1e1b4b;
+  font-weight: 900;
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 12px;
+  box-shadow: 0 2px 0 #b45309;
+}
+
+/* Caixa de Diálogo */
+#dialog-box {
+  position: fixed;
+  top: 75px;
+  left: 12px;
+  right: 12px;
+  background: rgba(24, 24, 48, 0.95);
+  border: 3px solid #a855f7;
+  border-radius: 18px;
+  padding: 14px;
+  color: #fff;
+  z-index: 20;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+#dialog-box.hidden {
+  display: none;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: #4ade80;
+  font-size: 15px;
+}
+
+#btn-close-dialog {
+  background: #ef4444;
+  border: none;
+  color: white;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-weight: bold;
+}
+
+#dialog-text {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.quick-replies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.quick-replies button {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.custom-chat {
+  display: flex;
+  gap: 6px;
+}
+
+.custom-chat input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #6366f1;
+  background: #0f172a;
+  color: white;
+  font-size: 13px;
+  touch-action: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.custom-chat button {
+  background: #10b981;
+  color: white;
+  border: none;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+/* Controles Touch Inferiores */
+#controls-layer {
+  position: fixed;
+  bottom: env(safe-area-inset-bottom, 20px);
+  left: 0;
+  right: 0;
+  height: 150px;
+  pointer-events: none;
+  z-index: 15;
+}
+
+#joystick-zone {
+  position: absolute;
+  left: 20px;
+  bottom: 15px;
+  width: 120px;
+  height: 120px;
+  pointer-events: auto;
+}
+
+#joystick-base {
+  width: 110px;
+  height: 110px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 3px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#joystick-stick {
+  width: 46px;
+  height: 46px;
+  background: radial-gradient(circle, #4cc9f0, #3a0ca3);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  position: absolute;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+#action-buttons {
+  position: absolute;
+  right: 16px;
+  bottom: 15px;
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+.action-btn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.1;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.4);
+}
+
+.action-btn span {
+  font-size: 10px;
+  display: block;
+}
+
+.action-btn:active {
+  transform: translateY(3px);
+}
+
+.purple { background: #9333ea; }
+.orange { background: #f97316; }
+.green { background: #16a34a; }
